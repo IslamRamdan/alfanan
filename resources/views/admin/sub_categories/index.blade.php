@@ -71,6 +71,15 @@
             font-size: .8rem;
         }
 
+        .badge-products-count {
+            font-size: .82rem;
+            font-weight: 700;
+            padding: .35rem .75rem;
+            border-radius: 20px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
         .btn-action {
             border-radius: 6px;
             padding: .3rem .6rem;
@@ -108,6 +117,7 @@
                                 <th>اسم القسم الفرعي (عربي)</th>
                                 <th>Sub-Category Name (English)</th>
                                 <th>القسم الرئيسي التابع له</th>
+                                <th class="text-center">عدد المنتجات</th>
                                 <th style="width: 160px" class="text-center">التحكم</th>
                             </tr>
                         </thead>
@@ -126,6 +136,13 @@
                                             <i class="fas fa-folder ml-1"></i>
                                             {{ $subCategory->category->name_ar ?? ($subCategory->category->name ?? 'غير محدد') }}
                                         </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="{{ route('admin.sub-categories.products', $subCategory->id) }}"
+                                            class="badge badge-info badge-products-count" title="عرض منتجات القسم الفرعي">
+                                            <i class="fas fa-box-open ml-1"></i>
+                                            {{ $subCategory->products_count ?? 0 }}
+                                        </a>
                                     </td>
                                     <td class="text-center">
                                         <div class="btn-group" role="group">
@@ -148,7 +165,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="5" class="text-center py-4 text-muted">
+                                    <td colspan="6" class="text-center py-4 text-muted">
                                         <i class="fas fa-folder-open fa-2x mb-2 d-block"></i>
                                         لا توجد أقسام فرعية مضافة حتى الآن.
                                     </td>

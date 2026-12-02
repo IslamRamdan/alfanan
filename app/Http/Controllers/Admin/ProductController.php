@@ -32,7 +32,7 @@ class ProductController extends Controller
             'name_en' => 'required|string|max:255',
             'description_ar' => 'nullable|string',
             'description_en' => 'nullable|string',
-            'price' => 'required|numeric|min:0',
+            'price' => 'required',
             'sub_category_id' => 'nullable|exists:sub_categories,id',
             'image' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048', // الصورة الرئيسية
             'images.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048', // الصور الفرعية
@@ -103,7 +103,7 @@ class ProductController extends Controller
             'name_en' => 'required|string|max:255',
             'description_ar' => 'nullable|string',
             'description_en' => 'nullable|string',
-            'price' => 'required|numeric|min:0',
+            'price' => 'required',
             'sub_category_id' => 'nullable|exists:sub_categories,id',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048', // الصورة الرئيسية اختيارية عند التعديل
             'images.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',

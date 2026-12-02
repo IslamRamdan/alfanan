@@ -200,7 +200,7 @@
                                                     class="badge badge-info">{{ $product->subCategory->name ?? 'غير محدد' }}</span>
                                             </td>
                                             <td class="text-success font-weight-bold">
-                                                {{ number_format($product->price, 2) }} ر.س</td>
+                                                {{ $product->price }}</td>
                                             <td class="text-muted small">{{ $product->created_at->diffForHumans() }}</td>
                                         </tr>
                                     @empty

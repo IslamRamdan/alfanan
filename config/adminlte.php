@@ -384,6 +384,11 @@ return [
             'url'  => 'admin/site-links',
             'icon' => 'fas fa-fw fa-share-alt',
         ],
+        [
+            'text' => 'آراء العملاء',
+            'url'  => 'admin/testimonials',
+            'icon' => 'fas fa-fw fa-comments',
+        ],
 
 
     ],

@@ -137,7 +137,7 @@
                                         {{ $product->name_en ?? '-' }}
                                     </td>
                                     <td>
-                                        <span class="text-success font-weight-bold">{{ number_format($product->price, 2) }}
+                                        <span class="text-success font-weight-bold">{{ $product->price }}
                                             ر.س</span>
                                     </td>
                                     <td>

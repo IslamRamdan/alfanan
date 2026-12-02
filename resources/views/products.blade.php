@@ -5,6 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <title>منتجات الفنان</title>
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}" />
     <link rel="stylesheet" href="{{ asset('css/all.min.css') }}" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -501,10 +502,10 @@
                                             </p>
 
                                             <div class="product-card-price-row">
-                                                <span class="product-card-price-label" data-ar="السعر يبدأ من"
-                                                    data-en="Price Starts From">السعر يبدأ من</span>
+                                                {{-- <span class="product-card-price-label" data-ar="السعر يبدأ من"
+                                                    data-en="Price Starts From">السعر يبدأ من</span> --}}
                                                 <strong class="product-card-price">
-                                                    {{ number_format($product->price, 2) }}
+                                                    {{ $product->price }}
                                                     <span data-ar="ر.س" data-en="SAR">ر.س</span>
                                                 </strong>
                                             </div>

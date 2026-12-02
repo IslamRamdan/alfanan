@@ -2,32 +2,33 @@
     // IDs أول 4 أقسام رئيسية (لكروت الخدمات)
     $catIds = $categories->pluck('id')->values();
 
-    $reviews = [
-        [
-            'n' => 1,
-            'avatar' => 'ع',
-            'ar' =>
-                'تجربة رائعة في التعامل وجودة الطباعة ممتازة، والتصميم والتنفيذ كانا على مستوى التوقعات. شكراً لكم على الاحترافية.',
-            'en' =>
-                'A wonderful experience. The printing quality was excellent, and both the design and execution exceeded our expectations. Thank you for your professionalism.',
-        ],
-        [
-            'n' => 2,
-            'avatar' => 'م',
-            'ar' =>
-                'تعامل راقٍ وسرعة في الإنجاز واهتمام بأدق التفاصيل. المنتجات وصلت بجودة ممتازة، وسعدنا بالتعامل معكم.',
-            'en' =>
-                'Excellent service, fast delivery, and great attention to detail. The products arrived in outstanding quality, and we were delighted to work with you.',
-        ],
-        [
-            'n' => 3,
-            'avatar' => 'أ',
-            'ar' =>
-                'جودة عالية في تنفيذ اللوحات الإعلانية، مع دقة في المقاسات واهتمام بالتفاصيل. بالتأكيد لنا تعاملات أخرى معكم.',
-            'en' =>
-                'High-quality advertising signs, precise measurements, and excellent attention to detail. We will certainly work with you again.',
-        ],
-    ];
+    // $reviews = [
+    //     [
+    //         'n' => 1,
+    //         'avatar' => 'ع',
+    //         'ar' =>
+    //             'تجربة رائعة في التعامل وجودة الطباعة ممتازة، والتصميم والتنفيذ كانا على مستوى التوقعات. شكراً لكم على الاحترافية.',
+    //         'en' =>
+    //             'A wonderful experience. The printing quality was excellent, and both the design and execution exceeded our expectations. Thank you for your professionalism.',
+    //     ],
+    //     [
+    //         'n' => 2,
+    //         'avatar' => 'م',
+    //         'ar' =>
+    //             'تعامل راقٍ وسرعة في الإنجاز واهتمام بأدق التفاصيل. المنتجات وصلت بجودة ممتازة، وسعدنا بالتعامل معكم.',
+    //         'en' =>
+    //             'Excellent service, fast delivery, and great attention to detail. The products arrived in outstanding quality, and we were delighted to work with you.',
+    //     ],
+    //     [
+    //         'n' => 3,
+    //         'avatar' => 'أ',
+    //         'ar' =>
+    //             'جودة عالية في تنفيذ اللوحات الإعلانية، مع دقة في المقاسات واهتمام بالتفاصيل. بالتأكيد لنا تعاملات أخرى معكم.',
+    //         'en' =>
+    //             'High-quality advertising signs, precise measurements, and excellent attention to detail. We will certainly work with you again.',
+    //     ],
+    // ];
+
 @endphp
 <!doctype html>
 <html lang="ar" dir="rtl">
@@ -1108,6 +1109,14 @@
             </div>
         </section>
 
+        @php
+            $testimonialsList = ($testimonials ?? collect())->values();
+            $repeatCount =
+                $testimonialsList->count() > 0 && $testimonialsList->count() < 6
+                    ? (int) ceil(9 / $testimonialsList->count())
+                    : 1;
+        @endphp
+
         <section class="alf-testimonials" id="testimonials">
             <div class="container">
 
@@ -1160,38 +1169,48 @@
                 <div class="alf-testimonials-slider" data-aos="fade-up">
                     <div class="alf-testimonials-track" id="alfTestimonialsTrack">
 
-                        {{-- نفس التقييمات الثلاثة تتكرر 3 مرات (9 كروت) كما كانت --}}
-                        @for ($round = 0; $round < 3; $round++)
-                            @foreach ($reviews as $review)
-                                <article class="alf-testimonial-card">
-                                    <div class="alf-testimonial-top">
-                                        <div class="alf-testimonial-quote">
-                                            <i class="fas fa-quote-right"></i>
-                                        </div>
-                                        <div class="alf-testimonial-stars">
-                                            <i class="fas fa-star"></i>
-                                            <i class="fas fa-star"></i>
-                                            <i class="fas fa-star"></i>
-                                            <i class="fas fa-star"></i>
-                                            <i class="fas fa-star"></i>
-                                        </div>
-                                    </div>
+                        @if ($testimonialsList->isNotEmpty())
+                            @for ($round = 0; $round < $repeatCount; $round++)
+                                @foreach ($testimonialsList as $index => $review)
+                                    @php
+                                        $rating = max(1, min(5, (int) ($review->rating ?? 5)));
+                                        $avatarLetter = !empty($review->avatar)
+                                            ? $review->avatar
+                                            : mb_substr(trim($review->customer_name_ar ?? 'ع'), 0, 1);
+                                        $nameAr = $review->customer_name_ar ?? 'عميلنا الكريم';
+                                        $nameEn = $review->customer_name_en ?? 'Valued Customer';
+                                    @endphp
 
-                                    <p data-i18n="testimonials.review{{ $review['n'] }}"
-                                        data-ar="{{ $review['ar'] }}" data-en="{{ $review['en'] }}">
-                                        {{ $review['ar'] }}
-                                    </p>
-
-                                    <div class="alf-testimonial-author">
-                                        <div class="alf-testimonial-avatar">{{ $review['avatar'] }}</div>
-                                        <div>
-                                            <h4 data-i18n="testimonials.customer{{ $review['n'] }}"
-                                                data-ar="عميلنا الكريم" data-en="Valued Customer">عميلنا الكريم</h4>
+                                    <article class="alf-testimonial-card">
+                                        <div class="alf-testimonial-top">
+                                            <div class="alf-testimonial-quote">
+                                                <i class="fas fa-quote-right"></i>
+                                            </div>
+                                            <div class="alf-testimonial-stars">
+                                                @for ($star = 0; $star < $rating; $star++)
+                                                    <i class="fas fa-star"></i>
+                                                @endfor
+                                            </div>
                                         </div>
-                                    </div>
-                                </article>
-                            @endforeach
-                        @endfor
+
+                                        <p data-i18n="testimonials.review{{ $index + 1 }}"
+                                            data-ar="{{ $review->review_ar }}" data-en="{{ $review->review_en }}">
+                                            {{ $review->review_ar }}
+                                        </p>
+
+                                        <div class="alf-testimonial-author">
+                                            <div class="alf-testimonial-avatar">{{ $avatarLetter }}</div>
+                                            <div>
+                                                <h4 data-i18n="testimonials.customer{{ $index + 1 }}"
+                                                    data-ar="{{ $nameAr }}" data-en="{{ $nameEn }}">
+                                                    {{ $nameAr }}
+                                                </h4>
+                                            </div>
+                                        </div>
+                                    </article>
+                                @endforeach
+                            @endfor
+                        @endif
 
                     </div>
                 </div>

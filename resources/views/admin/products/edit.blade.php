@@ -449,11 +449,11 @@
 
                                 <div class="col-md-5">
                                     <div class="form-group">
-                                        <label class="field-label" for="price">السعر (ر.س)<span
-                                                class="req">*</span></label>
-                                        <input type="number" step="0.01" min="0" name="price" id="price"
+                                        <label class="field-label" for="price">السعر<span class="req">*</span></label>
+                                        <input type="text" name="price" id="price"
                                             class="form-control @error('price') is-invalid @enderror"
-                                            value="{{ old('price', $product->price) }}" required>
+                                            value="{{ old('price', $product->price) }}"
+                                            placeholder="مثال: مائة وخمسون ريال سعودي" required>
                                         @error('price')
                                             <span class="field-error">{{ $message }}</span>
                                         @enderror

@@ -22,7 +22,7 @@
         'name_en' => $nameEn,
         'category_ar' => $catAr,
         'category_en' => $catEn,
-        'price' => number_format($product->price, 2),
+        'price' => $product->price,
         'url' => url()->current(),
     ];
 
@@ -383,7 +383,7 @@
                                         data-en="Price per piece">السعر لكل قطعه</span>
 
                                     <div class="alf-detail-price">
-                                        {{ number_format($product->price, 2) }}
+                                        {{ $product->price }}
                                         <small data-ar="ر.س" data-en="SAR">ر.س</small>
                                     </div>
                                 </div>

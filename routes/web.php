@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\PackageController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\SiteLinkController;
 use App\Http\Controllers\Admin\SubCategoryController;
+use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\ProfileController;
 use App\Models\Category;
 use App\Models\HeroSlide;
@@ -15,6 +16,7 @@ use App\Models\Package;
 use App\Models\Product;
 use App\Models\SiteLink;
 use App\Models\SubCategory;
+use App\Models\Testimonial;
 use Illuminate\Support\Facades\Route;
 
 use function PHPUnit\Framework\returnArgument;
@@ -27,8 +29,9 @@ Route::get('/', function () {
     $slides = HeroSlide::where('is_active', true)->orderBy('sort_order')->get();
     $clients = \App\Models\Client::where('is_active', true)->orderBy('sort_order')->get();
     $siteLink = SiteLink::first();    // return $siteLinks;
+    $testimonials = Testimonial::where('is_active', true)->latest()->get();
 
-    return view('welcome', compact('categories', 'packages', 'slides', 'clients', 'siteLink'));
+    return view('welcome', compact('categories', 'packages', 'slides', 'clients', 'siteLink', 'testimonials'));
 });
 
 Route::get('/dashboard', function () {
@@ -48,7 +51,8 @@ Route::get('/dashboard', function () {
         'latestProducts'
     ));
 })->middleware(['auth'])->name('dashboard');
-
+Route::get('sub-categories/{subCategory}/products', [SubCategoryController::class, 'products'])
+    ->middleware(['auth'])->name('admin.sub-categories.products');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -61,6 +65,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 });
 
 Route::prefix('admin')->name('admin.')->group(function () {
+
     Route::resource('sub-categories', SubCategoryController::class);
 });
 
@@ -94,5 +99,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth'])->group(function () 
     Route::resource('clients', ClientController::class);
     Route::get('site-links', [SiteLinkController::class, 'index'])->name('site-links.index');
     Route::put('site-links', [SiteLinkController::class, 'update'])->name('site-links.update');
+    Route::resource('testimonials', TestimonialController::class)
+        ->names('testimonials')
+        ->except(['show']);
 });
+
+
 require __DIR__ . '/auth.php';

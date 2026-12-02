@@ -12,7 +12,10 @@ class SubCategoryController extends Controller
     public function index()
     {
         // جلب الأقسام الفرعية مع القسم الرئيسي لتقليل الاستعلامات (Eager Loading)
-        $subCategories = SubCategory::with('category')->latest()->paginate(10);
+        $subCategories = SubCategory::with('category')
+            ->withCount('products')
+            ->latest()
+            ->paginate(15);
         return view('admin.sub_categories.index', compact('subCategories'));
     }
 
@@ -77,5 +80,15 @@ class SubCategoryController extends Controller
     {
         $subCategory->delete();
         return redirect()->route('admin.sub-categories.index')->with('success', 'تم حذف القسم الفرعي بنجاح');
+    }
+    public function products(SubCategory $subCategory)
+    {
+        $subCategory->load('category');
+
+        $products = $subCategory->products()
+            ->latest()
+            ->paginate(15);
+
+        return view('admin.sub_categories.products', compact('subCategory', 'products'));
     }
 }
