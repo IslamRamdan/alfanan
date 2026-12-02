@@ -379,8 +379,8 @@
 
                             <div class="alf-detail-price-box">
                                 <div>
-                                    <span class="alf-detail-price-caption" data-ar="السعر لكل قطعه"
-                                        data-en="Price per piece">السعر لكل قطعه</span>
+                                    {{-- <span class="alf-detail-price-caption" data-ar="السعر لكل قطعه"
+                                        data-en="Price per piece">السعر لكل قطعه</span> --}}
 
                                     <div class="alf-detail-price">
                                         {{ $product->price }}
